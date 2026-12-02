@@ -1,0 +1,46 @@
+---
+description: Core conventions for Forward Deployed in a Box (Gullwing Energy, fictional)
+alwaysApply: true
+---
+
+# Forward Deployed in a Box
+
+**Sources of truth:**
+- `PROJECT_BRIEF.md` — what we're building.
+- `BUILD_PLAN.md` — the order.
+
+Read both before starting a phase. If a request conflicts with the brief, say so before coding.
+
+## Working style
+- Work on one phase at a time. Don't start work that belongs to a later phase.
+- For anything non-trivial, propose a short plan (files, functions, tests) and wait for approval.
+- Keep diffs small and reviewable. End with a 3–5 line note on non-obvious design choices.
+- After changes, run the relevant tests (`uv run pytest <path>`) and fix until green.
+- Never delete, skip or weaken a test to make it pass without saying so explicitly.
+- Log each significant design decision as one line in `docs/engagement/decision-log.md`: date | decision | why | alternatives.
+
+## Python
+- Python 3.12 managed with uv. Type hints everywhere. Pydantic v2 models at module boundaries. Keep ruff clean.
+- Plain `sqlite3` or SQLModel only. Keep SQL readable.
+- Rates, thresholds and limits live in config files, not in code.
+- All randomness comes from a seeded RNG that is passed explicitly.
+
+## Data and safety
+- All data is synthetic and comes from `data_gen`. Never add real company, customer or employer data.
+- Never put API keys in code, tests, fixtures or `web/`. Read them from env; `.env` is gitignored.
+- The web app is static. It must never call a model API or the Python services at runtime; it only reads `web/public/data/*.json`.
+- Mask PII (email, phone, street address) in logs, traces and audit records.
+
+## MCP server and agent
+- Write tools never modify source systems directly. They create ChangeRequests that need supervisor approval.
+- Every tool call writes one audit row.
+- Hardship signals always route to `escalate`; never auto-resolve them.
+- The agent cites policy passages returned by `search_policies`; it never paraphrases policy from memory.
+- Prompts are versioned files in `agent/prompts/`. Never edit an old version; create a new one.
+
+## Web
+- Next.js App Router, TypeScript strict, Tailwind, shadcn/ui, static export.
+- Types for exported JSON live in `web/lib/types.ts`.
+- Every metric shown comes from exported JSON. No hard-coded numbers.
+- Show the persistent banner: "Simulated engagement — Gullwing Energy is fictional and all data is synthetic."
+- Use semantic HTML, keyboard navigation and good contrast. It must work on mobile.

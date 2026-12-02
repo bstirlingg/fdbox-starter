@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Generated world (rebuilt by `make world`)
+data/*.db
+data/**/*.pdf
+
+# Recorded agent runs; the exporter copies the ones the site needs into web/public/data/
+traces/*
+!traces/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Web
+node_modules/
+.next/
+web/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local install scratch (uv/pnpm trials); not part of the repo
+.scratch/
+
+# OS
+.DS_Store
+

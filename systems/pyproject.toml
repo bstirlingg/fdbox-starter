@@ -1,0 +1,13 @@
+[project]
+name = "fdbox-systems"
+version = "0.1.0"
+description = "The three siloed source-system APIs: CRM, billing and tickets."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/systems"]

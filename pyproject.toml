@@ -1,0 +1,84 @@
+[project]
+name = "fdbox"
+version = "0.1.0"
+description = "Forward Deployed in a Box: a simulated AI deployment for the fictional Gullwing Energy."
+requires-python = ">=3.12"
+# The root is not a package itself. It depends on every workspace member so that a plain
+# `uv sync` / `uv run` installs the whole pipeline.
+dependencies = [
+    "fdbox-agent",
+    "fdbox-data-gen",
+    "fdbox-evals",
+    "fdbox-exporter",
+    "fdbox-mcp-server",
+    "fdbox-ontology",
+    "fdbox-systems",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "agent",
+    "data_gen",
+    "evals",
+    "exporter",
+    "mcp_server",
+    "ontology",
+    "systems",
+]
+
+[tool.uv.sources]
+fdbox-agent = { workspace = true }
+fdbox-data-gen = { workspace = true }
+fdbox-evals = { workspace = true }
+fdbox-exporter = { workspace = true }
+fdbox-mcp-server = { workspace = true }
+fdbox-ontology = { workspace = true }
+fdbox-systems = { workspace = true }
+
+[tool.pytest.ini_options]
+# Each package keeps its own tests/ directory next to its src/. importlib mode lets two packages
+# both have e.g. tests/test_config.py without a module-name clash.
+testpaths = [
+    "tests",
+    "agent",
+    "data_gen",
+    "evals",
+    "exporter",
+    "mcp_server",
+    "ontology",
+    "systems",
+]
+addopts = "-ra --import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # import sorting
+    "UP",  # modern Python idioms
+    "B",   # likely bugs
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "agent",
+    "data_gen",
+    "evals",
+    "exporter",
+    "mcp_server",
+    "ontology",
+    "systems",
+]
