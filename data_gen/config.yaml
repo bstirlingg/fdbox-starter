@@ -1,0 +1,80 @@
+# Rates, volumes and limits for the Gullwing synthetic world.
+# Same seed => same databases. Measured messiness stays within ±2% of these rates.
+
+seed: 42
+as_of: "2026-06-01"
+
+population:
+  people: 2000
+  brolga_rate: 0.30
+  concession_rate: 0.12
+  hardship_rate: 0.08
+  solar_rate: 0.18
+  moved_rate: 0.12
+  multi_crm_rate: 0.08
+  bill_months: 12
+  default_move_in: "2022-01-01"
+  flat_tariff_effective: "2024-07-01"
+
+tickets:
+  total: 600
+  disputes: 250
+  first_id: 1001
+  causes:
+    EST_CATCHUP: 55
+    CONC_MISSING: 40
+    TARIFF_WRONG: 40
+    DOUBLE_BILL_MOVE: 35
+    FIT_MISSING: 35
+    NO_FAULT: 45
+  hardship_overlay: 25
+  channel:
+    email: 0.50
+    phone: 0.30
+    webchat: 0.20
+
+messiness:
+  name:
+    canonical: 0.55
+    surname_first: 0.15
+    initial: 0.12
+    typo: 0.18
+  email_missing_rate: 0.12
+  email_shared_rate: 0.05
+  phone:
+    e164: 0.46
+    national: 0.40
+    landline: 0.08
+    missing: 0.06
+  address:
+    canonical: 0.40
+    abbreviated: 0.25
+    unit_slash: 0.20
+    stale: 0.15
+  ext_ref_bad_rate: 0.30
+  requester:
+    both: 0.70
+    email_only: 0.15
+    phone_only: 0.15
+  quote_account_rate: 0.40
+
+rates:
+  flat_cents_per_kwh: 32
+  tou_cents_per_kwh: 38
+  daily_supply_cents: 110
+  fit_cents_per_kwh: 8
+  concession_cents_per_day: 78
+  tou_effective: "2026-04-01"
+  goodwill_v2025_frontline_cents: 5000
+  goodwill_v2025_manager_cents: 20000
+  goodwill_v2023_frontline_cents: 15000
+  goodwill_v2023_manager_cents: 40000
+
+faults:
+  estimated_run_months: 3
+  estimated_kwh: 200
+  min_actual_above_estimate_kwh: 80
+  concession_missing_months: 4
+  fit_missing_months: 3
+  solar_export_min_kwh: 100
+  solar_export_span: 40

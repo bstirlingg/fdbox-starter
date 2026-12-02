@@ -1,0 +1,94 @@
+"""SQLite schemas for the three source systems. Column names follow each system's dialect."""
+
+CRM_SCHEMA = """
+CREATE TABLE customers (
+    crm_id TEXT PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    email TEXT,
+    phone TEXT,
+    address TEXT NOT NULL,
+    concession_flag INTEGER NOT NULL,
+    hardship_flag INTEGER,
+    source_crm TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+BILLING_SCHEMA = """
+CREATE TABLE business_partners (
+    GPART TEXT PRIMARY KEY,
+    NAME1 TEXT NOT NULL,
+    TELF1 TEXT,
+    STRAS TEXT NOT NULL,
+    ORT01 TEXT NOT NULL,
+    PSTLZ TEXT NOT NULL
+);
+
+CREATE TABLE contract_accounts (
+    VKONT TEXT PRIMARY KEY,
+    GPART TEXT NOT NULL,
+    EXT_REF TEXT
+);
+
+CREATE TABLE installations (
+    ANLAGE TEXT PRIMARY KEY,
+    VKONT TEXT NOT NULL,
+    NMI TEXT NOT NULL,
+    PREMISE_ADDR TEXT NOT NULL,
+    MOVE_IN TEXT NOT NULL,
+    MOVE_OUT TEXT
+);
+
+CREATE TABLE meter_reads (
+    id INTEGER PRIMARY KEY,
+    ANLAGE TEXT NOT NULL,
+    READ_DATE TEXT NOT NULL,
+    READ_TYPE TEXT NOT NULL,
+    READ_VALUE INTEGER NOT NULL
+);
+
+CREATE TABLE bills (
+    BELNR TEXT PRIMARY KEY,
+    VKONT TEXT NOT NULL,
+    PERIOD_START TEXT NOT NULL,
+    PERIOD_END TEXT NOT NULL,
+    KWH INTEGER NOT NULL,
+    BETRW INTEGER NOT NULL,
+    TARIFTYP TEXT NOT NULL,
+    CONCESSION_APPLIED INTEGER NOT NULL,
+    FIT_CREDIT INTEGER NOT NULL,
+    EXPORT_KWH INTEGER NOT NULL,
+    BUDAT TEXT NOT NULL
+);
+
+CREATE TABLE payments (
+    id INTEGER PRIMARY KEY,
+    VKONT TEXT NOT NULL,
+    BUDAT TEXT NOT NULL,
+    BETRW INTEGER NOT NULL
+);
+
+CREATE TABLE tariff_history (
+    id INTEGER PRIMARY KEY,
+    VKONT TEXT NOT NULL,
+    TARIFTYP TEXT NOT NULL,
+    EFFECTIVE_FROM TEXT NOT NULL
+);
+"""
+
+TICKETS_SCHEMA = """
+CREATE TABLE tickets (
+    id INTEGER PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    requester_email TEXT,
+    requester_phone TEXT,
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL,
+    assignee TEXT,
+    tags TEXT NOT NULL,
+    first_response_at TEXT,
+    resolved_at TEXT
+);
+"""

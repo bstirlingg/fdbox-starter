@@ -3,7 +3,12 @@ name = "fdbox-data-gen"
 version = "0.1.0"
 description = "Seeded synthetic world for Gullwing Energy: source DBs, policy PDFs and ground truth."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "faker>=33",
+    "fpdf2>=2.8",
+    "pydantic>=2",
+    "pyyaml>=6",
+]
 
 [build-system]
 requires = ["hatchling"]

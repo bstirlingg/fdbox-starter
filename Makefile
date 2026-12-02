@@ -15,7 +15,7 @@ NOT_YET = @echo "make $@: not implemented yet ($(1))" >&2; exit 1
 all: world ontology evals export web
 
 world:
-	$(call NOT_YET,Phase 1: data_gen)
+	uv run python -m data_gen
 
 systems:
 	$(call NOT_YET,Phase 2: source system APIs)
